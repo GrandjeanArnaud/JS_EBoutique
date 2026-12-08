@@ -11,7 +11,7 @@
     "start:backend": "npm run start -w apps/backend",
     "start:frontend": "npm run start -w apps/frontend",
     "test": "node --test tests/unit/*.test.js tests/integration/*.test.js tests/security/*.test.js",
-    "test:e2e": "node --test tests/e2e",
+    "test:e2e": "node --test tests/e2e/*.test.js",
     "check": "npm run check -w apps/backend"
   }
 }

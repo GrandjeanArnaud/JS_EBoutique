@@ -1,0 +1,33 @@
+- name: Créer le réseau Traefik
+  community.docker.docker_network:
+    name: infra
+    driver: overlay
+    scope: swarm
+
+- name: Déployer Traefik
+  community.docker.docker_stack:
+    state: present
+    name: traefik
+    compose:
+      - services:
+          traefik:
+            image: traefik:v3.3
+            command:
+              - "--providers.swarm=true"
+              - "--providers.swarm.endpoint=unix:///var/run/docker.sock"
+              - "--entrypoints.web.address=:80"
+              - "--entrypoints.websecure.address=:443"
+            ports:
+              - "80:80"
+              - "443:443"
+            volumes:
+              - "/var/run/docker.sock:/var/run/docker.sock:ro"
+            networks:
+              - infra
+            deploy:
+              placement:
+                constraints:
+                  - node.role == manager
+    networks:
+      infra:
+        external: true

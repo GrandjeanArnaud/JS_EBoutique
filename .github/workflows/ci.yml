@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm install
+      - run: npm run check
+      - run: npm test
+      - run: docker build -f Dockerfile.backend -t boutique-backend:${{ github.sha }} .
+      - run: docker build -f Dockerfile.frontend -t boutique-frontend:${{ github.sha }} .

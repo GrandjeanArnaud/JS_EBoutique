@@ -1,0 +1,15 @@
+- name: Initialiser le manager Swarm
+  community.docker.docker_swarm:
+    state: present
+    advertise_addr: "{{ ansible_host }}"
+  when: "'managers' in group_names"
+  register: swarm_manager
+
+- name: Rejoindre les workers
+  community.docker.docker_swarm:
+    state: join
+    advertise_addr: "{{ ansible_host }}"
+    join_token: "{{ hostvars[groups['managers'][0]].swarm_manager.swarm_facts.JoinTokens.Worker }}"
+    remote_addrs:
+      - "{{ hostvars[groups['managers'][0]].ansible_host }}:2377"
+  when: "'workers' in group_names"

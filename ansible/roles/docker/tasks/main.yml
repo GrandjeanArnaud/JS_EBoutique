@@ -1,0 +1,17 @@
+- name: Installer les dépendances Docker
+  ansible.builtin.package:
+    name:
+      - ca-certificates
+      - curl
+    state: present
+
+- name: Ajouter Docker depuis les paquets du système
+  ansible.builtin.package:
+    name: docker.io
+    state: present
+
+- name: Activer Docker
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true

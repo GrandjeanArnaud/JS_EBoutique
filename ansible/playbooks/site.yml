@@ -1,0 +1,14 @@
+- name: Préparer les hôtes Docker et Swarm
+  hosts: all
+  become: true
+  roles:
+    - docker
+    - ufw
+    - swarm
+
+- name: Déployer Traefik et l'application
+  hosts: managers
+  become: true
+  roles:
+    - traefik
+    - application

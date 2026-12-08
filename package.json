@@ -1,0 +1,17 @@
+{
+  "name": "boutique-monorepo",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/frontend",
+    "apps/backend",
+    "packages/shared"
+  ],
+  "scripts": {
+    "start:backend": "npm run start -w apps/backend",
+    "start:frontend": "npm run start -w apps/frontend",
+    "test": "node --test tests/unit/*.test.js tests/integration/*.test.js tests/security/*.test.js",
+    "test:e2e": "node --test tests/e2e",
+    "check": "npm run check -w apps/backend"
+  }
+}

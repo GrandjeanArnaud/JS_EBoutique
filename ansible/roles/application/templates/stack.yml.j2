@@ -1,0 +1,32 @@
+version: "3.8"
+services:
+  backend:
+    image: "{{ backend_image | default('boutique-backend:latest') }}"
+    environment:
+      JWT_SECRET: "{{ jwt_secret }}"
+      DATABASE_PATH: /data/boutique.sqlite
+    volumes:
+      - backend-data:/data
+    networks:
+      - infra
+    deploy:
+      replicas: 1
+
+  frontend:
+    image: "{{ frontend_image | default('boutique-frontend:latest') }}"
+    networks:
+      - infra
+    deploy:
+      replicas: 2
+      labels:
+        traefik.enable: "true"
+        traefik.http.routers.boutique.rule: "Host(`{{ boutique_host | default('boutique.local') }}`)"
+        traefik.http.routers.boutique.entrypoints: "web"
+        traefik.http.services.boutique.loadbalancer.server.port: "80"
+
+networks:
+  infra:
+    external: true
+
+volumes:
+  backend-data:
